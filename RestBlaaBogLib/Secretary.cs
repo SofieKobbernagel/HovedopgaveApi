@@ -26,7 +26,7 @@ namespace RestBlaaBogLib
         public string? Description { get; set; }
 
         [Column("profilePicture")]
-        public string? ProfilePic { get; set; }
+        public byte[]? ProfilePic { get; set; }
         
         [Column("roleId")]
         public int RoleId { get; set; }
@@ -36,7 +36,7 @@ namespace RestBlaaBogLib
 
         public Secretary() {}
 
-        public Secretary(int id, string name, string phone, string email, string description, string pic)
+        public Secretary(int id, string name, string phone, string email, string description, byte[] pic)
         {
             ID = id;
             Name = name;

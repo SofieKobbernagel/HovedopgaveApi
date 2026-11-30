@@ -75,7 +75,7 @@ namespace RestBlaaBogLib
         public Images Image { get; set; } = null!;
         public Website HjemmesideLink { get; set; } = null!;
         public City City { get; set; } = null!;
-
+        public Employee Employee { get; set; } = null!;
 
         public School() { }
 

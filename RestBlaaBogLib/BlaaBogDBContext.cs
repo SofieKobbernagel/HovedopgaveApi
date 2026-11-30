@@ -21,5 +21,7 @@ namespace RestBlaaBogLib
         public DbSet<BoardMember> BoardMember { get; set; }
         public DbSet<BoardMemberRole> BoardMemberRole { get; set; }
         public DbSet<City> City { get; set; }
+        public DbSet<Employee> Employee { get; set; }
+        public DbSet<EmployeeRole> EmployeeRole { get; set; }
     }
 }

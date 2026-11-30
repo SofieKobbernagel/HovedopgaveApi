@@ -29,7 +29,7 @@ namespace RestBlaaBogLib
         public string? Description { get; set; }
 
         [Column("imageUrl")]
-        public string? ImageUrl { get; set; }
+        public byte[]? ImageUrl { get; set; }
 
         [Column("roleId")]
         public int RoleId { get; set; }
@@ -39,7 +39,7 @@ namespace RestBlaaBogLib
 
         public BoardMember() { }
 
-        public BoardMember(int id, string name, string? email, string? phone, string? descr, string image)
+        public BoardMember(int id, string name, string? email, string? phone, string? descr, byte[] image)
         {
             ID = id;
             Name = name;

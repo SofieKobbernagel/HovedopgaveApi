@@ -24,12 +24,14 @@ namespace HovedopgaveApi.Controllers
                 .Include(s => s.Image)
                 .Include(s => s.HjemmesideLink)
                 .Include(s => s.City)
+                .Include(s => s.Employee)
+				    .ThenInclude(e => e.Role)
                 .ToList();
             return Ok(schools);
         }
 
         [HttpGet("secretariat")]
-        public IActionResult GetSecretari()
+        public IActionResult GetSecretariat()
         {
             var secretary = _dbContext.Sekretariatet
                 .Include(s => s.Role)

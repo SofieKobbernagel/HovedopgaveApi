@@ -14,6 +14,15 @@ builder.Services.AddDbContext<BlaaBogDBContext>(options =>
     options.UseSqlServer(builder.Configuration.
         GetConnectionString("BlaaBogDBContext"));
 });
+builder.Services.AddCors(options =>
+{
+	options.AddPolicy("AllowFlutterWeb", policy =>
+	{
+		policy.AllowAnyOrigin() // Or specify your Flutter port, e.g. WithOrigins("http://localhost:51234")
+			  .AllowAnyHeader()
+			  .AllowAnyMethod();
+	});
+});
 
 var app = builder.Build();
 
@@ -37,6 +46,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseCors("AllowFlutterWeb"); // Must be placed before MapControllers()
 
 app.MapControllers();
 
