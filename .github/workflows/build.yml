@@ -1,4 +1,4 @@
-name: Build .NET 8 API
+name: Build and Publish .NET 8 API
 
 on:
   push:
@@ -24,3 +24,13 @@ jobs:
 
       - name: Build solution
         run: dotnet build --configuration Release --no-restore
+
+      - name: Publish API
+        run: dotnet publish ./MyApi/MyApi.csproj -c Release -r win-x86 --self-contained true -o ./publish
+
+      - name: Upload published API
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-api
+          path: ./publish/
+          retention-days: 7
