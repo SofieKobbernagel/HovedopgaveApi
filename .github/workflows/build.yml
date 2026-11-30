@@ -23,7 +23,7 @@ jobs:
         run: dotnet restore
 
       - name: Build solution
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build HovedopgaveApi.sln --configuration Release --no-restore
 
       - name: Publish API
         run: dotnet publish API.csproj -c Release -r win-x86 --self-contained true -o ./publish
