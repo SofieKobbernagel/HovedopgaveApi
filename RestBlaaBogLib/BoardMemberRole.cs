@@ -21,6 +21,7 @@ namespace RestBlaaBogLib
         public string RoleName { get; set; } = string.Empty;
 
         [JsonIgnore]
-        public BoardMember BoardMember { get; set; }
+        public ICollection<BoardMember> BoardMembers { get; set; }
+         = new List<BoardMember>();
     }
 }
