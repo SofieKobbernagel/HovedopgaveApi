@@ -17,8 +17,7 @@ namespace RestBlaaBogLib
         public int ID { get; set; }
 
         [Column("city")]
-        [Required]
-        public string SchoolCity { get; set; } = string.Empty;
+        public string? SchoolCity { get; set; } = string.Empty;
 
         [JsonIgnore]
         public School Skole { get; set; } = null!;

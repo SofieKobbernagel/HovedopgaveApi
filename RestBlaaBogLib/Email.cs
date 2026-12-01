@@ -11,8 +11,7 @@ namespace RestBlaaBogLib
         public int ID { get; set; }
 
         [Column("emailAddress")]
-        [Required]
-        public string EmailAddress { get; set; } = string.Empty;
+        public string? EmailAddress { get; set; } = string.Empty;
 
         [JsonIgnore]
         public School Skole { get; set; } = null!;

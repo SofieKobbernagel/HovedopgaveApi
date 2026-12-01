@@ -11,7 +11,7 @@ namespace RestBlaaBogLib
         public int ID { get; set; }
 
         [Column("link")]
-        public string Link { get; set; }
+        public string? Link { get; set; }
 
         [JsonIgnore]
         public School Skole { get; set; }
