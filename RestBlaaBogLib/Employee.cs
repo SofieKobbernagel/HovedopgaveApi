@@ -13,6 +13,9 @@ namespace RestBlaaBogLib
 	public class Employee
 	{
 		[Key]
+		[Column("Id")]
+		public int Id { get; set; }
+
 		[ForeignKey(nameof(Skole))]
 		[Column("SchoolId")]
 		public int SchoolID { get; set; }
