@@ -18,7 +18,7 @@ namespace HovedopgaveApi.Controllers
         public IActionResult GetAllSchools()
         {
             var schools = _dbContext.Skole
-                .Include(s => s.Navn)
+                .Include(s => s.Navn )
                 .Include(s => s.Email)
                 .Include(s => s.Telefon)
                 .Include(s => s.Image)
